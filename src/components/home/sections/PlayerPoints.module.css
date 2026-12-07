@@ -1,0 +1,191 @@
+.stage {
+  position: relative;
+  height: 125svh;
+}
+
+/* Pinned over the scene and shown while its own beat is active. */
+.text {
+  position: fixed;
+  inset: auto 4vw 42px;
+  z-index: var(--z-content);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 17.5px;
+  line-height: 1.5;
+  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.label {
+  display: flex;
+  gap: 3.5px;
+}
+
+/* A square sized by its two digits. A quarter of white in the fill keeps navy digits above 4.5:1 on every accent. */
+.number {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding-inline: 7px;
+  background-color: color-mix(in srgb, var(--accent-2) 75%, var(--white));
+  color: var(--navy);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.subhead {
+  display: flex;
+  align-items: center;
+  padding-inline: 11.4px;
+  background-color: var(--white);
+  color: #000;
+  font-size: 12.25px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.title {
+  width: 315px;
+  max-width: 100%;
+  margin-top: 17.5px;
+  font-family: var(--font-display);
+  font-size: 31.5px;
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* The line masks overlap so the title keeps its tight 0.85em pitch. */
+.title > :not(:last-child) {
+  margin-bottom: -0.35em;
+}
+
+.titleLine {
+  display: block;
+}
+
+.char {
+  display: inline-block;
+}
+
+.body {
+  width: 315px;
+  max-width: 100%;
+  margin-top: 10.5px;
+  line-height: 1.25;
+}
+
+.bodyLine {
+  display: block;
+}
+
+/* A hairline track down the right edge; the current point's link marks its stretch of it. */
+.rail {
+  position: fixed;
+  top: 50%;
+  right: 4vw;
+  z-index: var(--z-content);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  border-inline-end: var(--rule);
+  border-radius: var(--radius-s) 0 0 var(--radius-s);
+  /* The rail crosses the white phone and shuttles; the navy backing keeps labels and icons readable there. */
+  background-color: rgb(1 29 65 / 75%);
+  translate: 0 -50%;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.railLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: var(--space-2) var(--space-4);
+  box-sizing: border-box;
+  color: var(--white-60);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color var(--duration-fast) ease-out;
+}
+
+/* A quarter of white keeps the line above 3:1 on navy for every accent, as the number square does. */
+.current {
+  color: var(--white);
+}
+
+.current::after {
+  content: "";
+  position: absolute;
+  inset-block: var(--space-2);
+  right: -1.5px;
+  width: 2px;
+  background-color: color-mix(in srgb, var(--accent-2) 75%, var(--white));
+}
+
+.railLabel {
+  display: none;
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+@media (hover: hover) {
+  .railLink:hover {
+    color: var(--white);
+  }
+}
+
+@media (min-width: 640px) {
+  .number {
+    font-size: 17.5px;
+  }
+
+  .subhead {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text {
+    inset: 50% auto auto 10.236vw;
+    width: 86.02vw;
+    align-items: flex-start;
+    text-align: start;
+    translate: 0 -50%;
+  }
+
+  .title {
+    width: 392px;
+    font-size: 42px;
+  }
+
+  .body {
+    width: 392px;
+    line-height: inherit;
+  }
+
+  .railLabel {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .railLink {
+    transition: none;
+  }
+}

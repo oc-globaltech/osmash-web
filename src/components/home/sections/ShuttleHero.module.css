@@ -1,0 +1,184 @@
+/* Every scroll beat is 1.25 viewports tall; the hero's text is pinned to the viewport while it plays. */
+.stage {
+  position: relative;
+  height: 125svh;
+  --dock-width: min(490px, 92vw - 51.5px);
+}
+
+.dock {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--z-content);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 21px;
+  pointer-events: none;
+}
+
+.titleBox {
+  position: relative;
+  width: var(--dock-width);
+}
+
+/* Read by screen readers only; it keeps the display type so it sits on the slides' baseline box. */
+.heading {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: max(35px, 4.167vw);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+}
+
+.slides {
+  display: grid;
+}
+
+.slide {
+  grid-area: 1 / 1;
+}
+
+.away {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.tag {
+  overflow: clip;
+  padding-block: 0.2em;
+  font-family: var(--font-display);
+  font-size: 31.5px;
+  font-weight: var(--weight-semibold);
+  line-height: 0.8;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Each letter's box reaches into the tag's padding, so a letter one box-height up or down is fully clipped. */
+.char {
+  display: inline-block;
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+}
+
+.arrows {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 35svh;
+  height: 0;
+  translate: -50% 0;
+  transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.spread {
+  width: 88svh;
+}
+
+/* The margin keeps each button's centre where the old 31.5px arrow sat. The navy tint keeps the chevron
+   readable where it crosses the white shuttle feathers. */
+.arrow {
+  --arrow-size: 44px;
+  --nudge: -2px;
+
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  margin: calc((31.5px - var(--arrow-size)) / 2);
+  border: var(--rule);
+  border-radius: var(--radius-full);
+  background-color: rgb(1 29 65 / 55%);
+  color: rgb(255 255 255 / 85%);
+  pointer-events: auto;
+  transition:
+    color var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out,
+    scale var(--duration-fast) ease-out;
+}
+
+/* Hidden for mouse and touch (drag, swipe and side-shuttle clicks change the slide);
+   they appear only while a keyboard user has focus on them. */
+.arrow:not(:focus-visible) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.forward {
+  --nudge: 2px;
+}
+
+.chevron {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--duration-fast) ease-out;
+}
+
+.forward .chevron {
+  scale: -1 1;
+}
+
+.arrow:active {
+  scale: 0.96;
+}
+
+@media (hover: hover) {
+  .arrow:hover {
+    border-color: rgb(255 255 255 / 40%);
+    color: var(--white);
+  }
+
+  .arrow:hover .chevron {
+    translate: var(--nudge) 0;
+  }
+}
+
+/* The gap keeps the tag where it sat when a slide bar ran between them. */
+.hint {
+  width: var(--dock-width);
+  margin-top: 52.6px;
+  color: var(--white-60);
+  font-size: 12.25px;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (min-width: 1024px) {
+  .tag {
+    font-size: 42px;
+  }
+
+  .arrow {
+    --arrow-size: 48px;
+  }
+}
+
+@media (max-width: 639px) {
+  .hint {
+    margin-top: 49px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow:hover .chevron {
+    translate: none;
+  }
+}
