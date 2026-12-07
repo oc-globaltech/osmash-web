@@ -3,11 +3,10 @@ import type { ReactNode } from "react";
 
 import { LEGAL_LINKS } from "@/components/shared/osmash";
 
+import type { LegalPath } from "./legalContent";
 import styles from "./LegalDocument.module.css";
 
 const STATUS = "Draft, pending legal review · Last updated 3 November 2026";
-
-type LegalPath = (typeof LEGAL_LINKS)[number]["href"];
 
 type LegalDocumentProps = {
   title: string;
