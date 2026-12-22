@@ -1,0 +1,182 @@
+/* Sidebar plus a reading column, centred as one block; the body size here makes 58ch match the article's. */
+.document {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 58ch);
+  justify-content: center;
+  gap: var(--space-8);
+  font-size: var(--text-m);
+  padding: var(--space-8) var(--gutter) var(--space-9);
+}
+
+/* Doc nav: a rule down the left, the current page marked by a 2px accent bar over it. */
+
+.aside {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-8));
+  align-self: start;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  border-left: var(--rule);
+}
+
+.link {
+  display: block;
+  margin-left: -1px;
+  padding: var(--space-2) var(--space-4);
+  border-left: 2px solid transparent;
+  color: var(--white-60);
+  font-size: var(--text-s);
+  line-height: var(--leading-snug);
+  transition: color var(--duration-fast) ease-out;
+}
+
+.link[aria-current="page"] {
+  border-left-color: var(--accent-2);
+  color: var(--white);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--white);
+  }
+}
+
+.link:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Document */
+
+/* General Sans sets about 1.3 characters per ch, so 58ch keeps body lines near 75 characters. */
+.content {
+  min-width: 0;
+  max-width: 58ch;
+}
+
+.intro {
+  margin-bottom: var(--space-7);
+  padding-bottom: var(--space-6);
+  border-bottom: var(--rule);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--title-m);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  text-transform: uppercase;
+}
+
+.status {
+  margin-top: var(--space-4);
+  color: var(--white-60);
+  font-size: var(--text-s);
+}
+
+.text {
+  color: var(--white-80);
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.text p {
+  margin-bottom: var(--space-4);
+}
+
+.text h3 {
+  margin: var(--space-8) 0 var(--space-4);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: var(--title-s);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  text-transform: uppercase;
+}
+
+.text ul {
+  margin: var(--space-4) 0 var(--space-5);
+  padding-left: var(--space-5);
+  list-style: disc;
+}
+
+.text li {
+  margin-bottom: var(--space-2);
+  padding-left: var(--space-1);
+}
+
+.text li::marker {
+  color: var(--white-60);
+}
+
+.text strong {
+  color: var(--white);
+  font-weight: var(--weight-semibold);
+}
+
+.text a {
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--white-60);
+  text-underline-offset: 0.2em;
+}
+
+.text a:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.text > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1023px) {
+  .document {
+    grid-template-columns: minmax(0, 58ch);
+    gap: var(--space-6);
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-8);
+  }
+
+  .aside {
+    position: static;
+  }
+
+  /* A row of underline tabs; it scrolls sideways inside itself if the labels ever outgrow the screen. */
+  .links {
+    flex-direction: row;
+    gap: var(--space-5);
+    overflow-x: auto;
+    border-bottom: var(--rule);
+    border-left: 0;
+    scrollbar-width: none;
+  }
+
+  .link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0 0 -1px;
+    padding: 0;
+    border-bottom: 2px solid transparent;
+    border-left: 0;
+    white-space: nowrap;
+  }
+
+  .link[aria-current="page"] {
+    border-bottom-color: var(--accent-2);
+  }
+
+  .text h3 {
+    margin-top: var(--space-7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}
